@@ -16,6 +16,12 @@ and confirms every derivative listed there still exists. That catches the real
 mistake — editing artwork and forgetting to rebuild — without failing a build
 because someone has a newer libwebp.
 
+The sitemap is compared whole: `--check` builds it in memory and fails if the
+committed `sitemap.xml` differs. Its dates come from the pages' commits, so
+commit a page change first, then regenerate the sitemap and commit that.
+The check needs the full history: in a shallow clone every page would get the
+date of the one commit it can see.
+
 Requires `cwebp` and `rsvg-convert` on PATH, plus ImageMagick or, on macOS,
 the built-in `sips`. See README.md for how to install them.
 """
@@ -257,7 +263,7 @@ def build_icons(tmp: str) -> list[str]:
     return produced
 
 
-def build_sitemap() -> list[str]:
+def sitemap_text() -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -276,16 +282,26 @@ def build_sitemap() -> list[str]:
             "  </url>",
         ]
     lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def build_sitemap() -> list[str]:
     target = os.path.join(ROOT, "sitemap.xml")
     with open(target, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines) + "\n")
+        fh.write(sitemap_text())
     return ["sitemap.xml"]
 
 
 def newest_content_date(name: str) -> str:
-    """Last commit date for a page, falling back to today for uncommitted files."""
+    """Date of the last commit that edited a page, or today for an untracked one.
+
+    Merge commits are skipped: a merge that touches a page changed on both
+    sides would otherwise stamp it with the merge date, and GitHub's test
+    merge for a pull request is dated when CI runs, so the check would fail
+    on a sitemap that is correct.
+    """
     result = subprocess.run(
-        ["git", "log", "-1", "--format=%cs", "--", name],
+        ["git", "log", "-1", "--no-merges", "--format=%cs", "--", name],
         cwd=ROOT, capture_output=True, text=True,
     )
     stamp = result.stdout.strip()
@@ -328,6 +344,14 @@ def check() -> int:
     for path in lock["artifacts"]:
         if not os.path.exists(os.path.join(ROOT, path)):
             problems.append(f"{path} is missing")
+    sitemap = os.path.join(ROOT, "sitemap.xml")
+    if os.path.exists(sitemap):
+        with open(sitemap, encoding="utf-8") as fh:
+            if fh.read() != sitemap_text():
+                problems.append(
+                    "sitemap.xml does not match the pages' commit dates; "
+                    "run: python3 tools/build_assets.py --sitemap"
+                )
 
     if problems:
         for problem in problems:

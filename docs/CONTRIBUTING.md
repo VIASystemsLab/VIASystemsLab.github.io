@@ -57,7 +57,9 @@ The pre-commit hooks run both. CI runs them again, plus the Nu Html Checker.
   on all of these.
 - **Never edit a generated file.** Images directly in `img/`, the PNG icons and
   `sitemap.xml` come from `tools/build_assets.py`. Change the source and
-  rebuild.
+  rebuild. The sitemap takes its dates from the pages' commits, so commit a
+  page change first, then run `python3 tools/build_assets.py --sitemap` and
+  commit the sitemap; README.md, "Images and icons", says more.
 - **Every publication has a resolving DOI**, or, where the venue issues none, a
   link to its record in the venue's official archive. The page lists
   peer-reviewed work only. Before adding an entry, confirm the title, authors,
