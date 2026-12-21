@@ -225,6 +225,16 @@ python3 tools/build_assets.py
 This rewrites the derivatives, the social card, the icons and `sitemap.xml`, and records a hash of each source in `assets.lock.json`.
 CI compares those hashes, so forgetting to rebuild fails the build rather than shipping a stale logo.
 
+Each date in `sitemap.xml` is the date of the last commit that edited the page.
+After changing a page, commit it, then regenerate the sitemap and commit that:
+
+```sh
+python3 tools/build_assets.py --sitemap
+```
+
+A rebase gives commits new dates, so regenerate after one too.
+`python3 tools/build_assets.py --check` fails while the committed sitemap differs from what the tool would write.
+
 Prerequisites, on macOS:
 
 ```sh
