@@ -57,12 +57,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The sitemap's dates come from each page's last commit, so the
+          # check needs the whole history; a shallow clone sees one commit.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Verify the artifacts match their sources
-        # No image tools are installed here: --check only compares hashes of
-        # the sources in img/original against assets.lock.json.
+        # No image tools are installed here: --check compares hashes of the
+        # sources against assets.lock.json and rebuilds only the sitemap, in
+        # memory.
         run: python3 tools/build_assets.py --check
 
   links:
