@@ -1,9 +1,9 @@
-# VIA Systems Lab — website
+# VIA Systems Lab website
 
 Source of <https://viasystemslab.github.io/>, the site of the VIA Systems Lab (Verona Intelligent Analytics Systems) at the University of Verona.
 
 Static HTML and CSS.
-No build step, no framework, no JavaScript, no tracking, and no third-party request at page load — the fonts and the stylesheets are served from this repository.
+No build step, no framework, no JavaScript, no tracking, and no third-party request at page load: the fonts and the stylesheets are served from this repository.
 Editing a page means editing an HTML file.
 
 ## Preview it locally
@@ -21,7 +21,7 @@ Before you commit, run the checks listed in [`docs/CONTRIBUTING.md`](docs/CONTRI
 
 ## What is where
 
-### Content — the pages and what is written on them
+### Content: the pages and what is written on them
 
 | Path | What it holds |
 | --- | --- |
@@ -32,15 +32,15 @@ Before you commit, run the checks listed in [`docs/CONTRIBUTING.md`](docs/CONTRI
 | `img/original/` | The lab's master artwork. Edited by hand. |
 | `img/content/` | Images used inside a page, served as committed. See [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md#adding-an-image-or-a-pdf). |
 | `files/` | PDFs the site links to that have no other public home. Same section of `docs/CONTRIBUTING.md`. |
-| `img/logos/` | Third-party marks — the university, the EU emblem, partner projects. Reproduced as supplied: read [`img/logos/README.md`](img/logos/README.md) before touching them. |
+| `img/logos/` | Third-party marks: the university, the EU emblem, partner projects. Reproduced as supplied: read [`img/logos/README.md`](img/logos/README.md) before touching them. |
 
-### Style — how it looks
+### Style: how it looks
 
 | Path | What it holds |
 | --- | --- |
 | `css/custom.css` | The whole design: colour and type tokens, then one section per component. The only stylesheet you should edit. |
 | `css/pure.css`, `css/grids-responsive.css` | Pure CSS 3.0.0, vendored unmodified. Do not edit; replace by re-downloading a release. |
-| `css/fonts.css` | `@font-face` rules. Generated to match `fonts/` — see "Fonts" below. |
+| `css/fonts.css` | `@font-face` rules. Generated to match `fonts/` (see "Fonts" below). |
 | `fonts/` | Source Serif 4 and Source Sans 3, variable, `latin` and `latin-ext` subsets. |
 | `icons/favicon.svg` | The favicon, hand-drawn. Every PNG icon beside it is generated from it or from the seal. |
 | `img/` | Everything directly in here is generated from `img/original/` and `img/logos/`. Do not edit. Content images go in `img/content/`. |
@@ -56,7 +56,7 @@ Geometry is not presentation: a path's `d`, a circle's `cx`, a `viewBox` and `pr
 
 | Path | What it holds |
 | --- | --- |
-| `docs/DESIGN-GUIDE.md` | What the site looks like and why — colour, type, layout, composition, imagery. The authority on design decisions. |
+| `docs/DESIGN-GUIDE.md` | What the site looks like and why: colour, type, layout, composition, imagery. The authority on design decisions. |
 | `docs/METADATA.md` | How the structured data works and how to extend it. Read it before adding a person, project or publication. |
 | `docs/DESIGN-PLAN.md` | The original brief, kept as a historical document. The design guide supersedes it. |
 | `docs/CONTRIBUTING.md` | Setup, checks and commit rules for contributors. |
@@ -97,9 +97,9 @@ Tying a colour to a named piece of content leaves a mismatched wedge under the h
 For the same reason, a panel that sits *inside* a section never names a surface in its own rule.
 Two treatments are sanctioned, and the choice is how much the panel has to separate from the page:
 
-- **Tint what it lands on** — `color-mix(in srgb, var(--ink) 5%, transparent)`, as `.project__rail` does.
+- **Tint what it lands on**: `color-mix(in srgb, var(--ink) 5%, transparent)`, as `.project__rail` does.
   Enough for a subordinate column inside a record.
-- **Swap to the opposite surface** — `.note` reads `var(--note-bg)`, which is re-pointed inside `.section:nth-of-type(even)` next to the section tint.
+- **Swap to the opposite surface**: `.note` reads `var(--note-bg)`, which is re-pointed inside `.section:nth-of-type(even)` next to the section tint.
   A block set aside from the argument of its section has to read as a distinct panel, and a 5% wash does not carry that.
 
 Both are positional: the value is set by the same selector that tints the section, so moving a section re-surfaces its panels.
@@ -117,7 +117,7 @@ What is forbidden is `var(--paper)` or `var(--field)` in a component rule, which
 ### A research theme
 
 In `index.html`, inside `<ol class="themes pure-g">`.
-Copy a `<li class="theme">` block, keep its `id` stable — the JSON-LD `DefinedTerm` for that theme points at it — and add a matching `DefinedTerm` to the graph in `<head>`.
+Copy a `<li class="theme">` block, keep its `id` stable (the JSON-LD `DefinedTerm` for that theme points at it), and add a matching `DefinedTerm` to the graph in `<head>`.
 The blocks are unnumbered, so order is the only thing that changes when you add one.
 
 **The `DefinedTerm`'s `description` is the theme's visible text, copied verbatim**, and `tools/lint.py` fails if it is not.
@@ -127,10 +127,10 @@ A theme's definition is one short paragraph with no longer source behind it, so 
 
 In `projects.html`, inside the "Funded projects" section.
 Copy an `<article class="project pure-g">` and give it a stable `id`.
-Every record has the same shape — description on the left, rail on the right holding the logo, the links and the facts — and they are deliberately not alternated or offset.
+Every record has the same shape (description on the left, rail on the right holding the logo, the links and the facts), and they are deliberately not alternated or offset.
 
 Add the matching `ResearchProject` object to the JSON-LD graph in that page's `<head>`.
-If the project should also appear on the homepage, add a short `<li class="highlight">` to `index.html` — the homepage carries highlights only, never the full record.
+If the project should also appear on the homepage, add a short `<li class="highlight">` to `index.html`: the homepage carries highlights only, never the full record.
 Add the grant to the funding column in the footer of every page.
 
 **Publish a figure only once it appears in the project's CORDIS record or on its own site.**
@@ -143,7 +143,7 @@ Check the organisation's name, description and repositories, then record it in t
 ### A publication
 
 In `publications.html`.
-There is a filled-in template in an HTML comment at the end of the list — copy that.
+There is a filled-in template in an HTML comment at the end of the list: copy that.
 
 Groups and tags are two different axes, and it is worth keeping them apart:
 
@@ -191,7 +191,7 @@ Publish a name, a photograph or an email address only with that person's agreeme
 
 ## Design tokens
 
-**[docs/DESIGN-GUIDE.md](docs/DESIGN-GUIDE.md) is the full design guide** — palette, type scale, layout, composition rules and what is deliberately absent.
+**[docs/DESIGN-GUIDE.md](docs/DESIGN-GUIDE.md) is the full design guide**: palette, type scale, layout, composition rules and what is deliberately absent.
 Read it before changing how anything looks.
 
 All colour and type decisions live at the top of `css/custom.css`, in `:root`.
@@ -200,7 +200,7 @@ Change them there, never in a component.
 The palette is sampled from the lab emblem: travertine, oxblood brick and ink, with the node-graph's teal raised to an instrument cyan and used only as a signal.
 There is one scheme; the site does not follow `prefers-color-scheme`, and [docs/DESIGN-GUIDE.md](docs/DESIGN-GUIDE.md) says why.
 Every text pair meets WCAG AA; body text on paper is 14.5:1.
-**If you change a colour, re-check the pairs it appears in** — the tokens carry their measured ratio in a comment, and `tools/lint.py` checks the arithmetic.
+**If you change a colour, re-check the pairs it appears in**: the tokens carry their measured ratio in a comment, and `tools/lint.py` checks the arithmetic.
 
 A component that needs a value to vary exposes it as a custom property with a default, rather than being copied and edited.
 `.graph`, the node figure on the hero band, is the worked example.
@@ -211,7 +211,7 @@ Two typefaces, both variable, both under the SIL Open Font Licence: Source Serif
 
 `fonts/` and `css/fonts.css` were generated from the Google Fonts CSS2 API and then vendored, so the site makes no third-party request.
 To change a weight range or add a subset, fetch the new CSS from that API with a browser user agent, download the `.woff2` files it points at, and rewrite `css/fonts.css` to match.
-Keep `font-display: swap` and keep the `unicode-range` values — they are what stops a reader downloading `latin-ext` they will never see.
+Keep `font-display: swap` and keep the `unicode-range` values: they are what stops a reader downloading `latin-ext` they will never see.
 
 ## Images and icons
 
@@ -243,7 +243,7 @@ Rebuild before you commit: CI fails a pull request whose artwork and derivatives
 ## Metadata
 
 Each page carries one JSON-LD graph in `<head>`, plus RDFa on the visible person and organisation records.
-**[docs/METADATA.md](docs/METADATA.md) is the full guide** — the entity model, the vocabularies, copy-paste recipes and how to validate.
+**[docs/METADATA.md](docs/METADATA.md) is the full guide**: the entity model, the vocabularies, copy-paste recipes and how to validate.
 In short:
 
 - One canonical URL per page, and `og:url` matches it.
@@ -289,7 +289,7 @@ The site is explicit about what was machine-generated, in the footer of every pa
   It is declared machine-readably with the IPTC digital source type `compositeWithTrainedAlgorithmicMedia`.
 - **The markup, styles, tooling and documentation** were drafted with Claude Opus 5 and reviewed by the authors.
   Agent-authored commits carry `[BOT]` in the subject line.
-- **The content** — research descriptions, project summaries, publication records — is written and verified by people.
+- **The content** (research descriptions, project summaries, publication records) is written and verified by people.
 - **Third-party marks are not covered by any of that.**
   The University of Verona lockup, the EU emblem and the ARMADA and DataGEMS logos belong to their owners and are reproduced as supplied.
   If you touch them, read [`img/logos/README.md`](img/logos/README.md) first: the EU emblem in particular must keep its own blue field and its 3:2 proportions, and must never be inverted or tinted.
